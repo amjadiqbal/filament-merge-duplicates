@@ -142,7 +142,7 @@ class MergeLogResource extends Resource
                     ->modalWidth(Width::FourExtraLarge)
                     ->modalHeading(fn (MergeLog $record): string => (string) $record->survivor_label)
                     ->modalSubmitAction(false)
-                    ->modalCancelActionLabel(__('filament-actions::modal.actions.close.label'))
+                    ->modalCancelActionLabel(__('merge-duplicates::merge-duplicates.log.details.close'))
                     ->modalContent(fn (MergeLog $record) => view('merge-duplicates::log-details', ['log' => $record])),
                 UndoMergeAction::make(),
             ]);

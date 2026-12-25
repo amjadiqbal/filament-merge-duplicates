@@ -104,6 +104,7 @@ return [
             'to' => 'After',
             'moves' => 'Related records moved',
             'removed' => 'Merged-away records',
+            'close' => 'Close',
         ],
         'undo_confirm' => 'The merged-away records come back as they were, with their related records. Values someone changed on the kept record since the merge stay as they are.',
     ],

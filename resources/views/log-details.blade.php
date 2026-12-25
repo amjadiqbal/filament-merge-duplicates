@@ -47,11 +47,11 @@
             <p class="muted">{{ __('merge-duplicates::merge-duplicates.modal.related_none') }}</p>
         @else
             <ul>
-                @foreach ($log->relation_moves as $move)
+                @foreach (collect($log->relation_moves)->groupBy('relation') as $relation => $moves)
                     <li>
-                        <strong>{{ \Illuminate\Support\Str::headline($move['relation']) }}</strong>:
-                        {{ $move['kind'] === 'has' ? count($move['keys']) : count($move['moved']) }}
-                        <span class="muted">(#{{ $move['loser'] }} → #{{ $log->survivor_id }})</span>
+                        <strong>{{ \Illuminate\Support\Str::headline($relation) }}</strong>:
+                        {{ $moves->sum(fn (array $move): int => $move['kind'] === 'has' ? count($move['keys']) : count($move['moved'])) }}
+                        <span class="muted">(#{{ $moves->pluck('loser')->unique()->implode(', #') }} → #{{ $log->survivor_id }})</span>
                     </li>
                 @endforeach
             </ul>

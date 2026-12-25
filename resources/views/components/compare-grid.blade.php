@@ -37,7 +37,7 @@
         .fimd-related h4 { font-size: .875rem; font-weight: 600; color: var(--fimd-text); margin-bottom: .375rem; }
         .fimd-related ul { display: grid; gap: .25rem; font-size: .8125rem; color: var(--fimd-muted); font-variant-numeric: tabular-nums; }
         .fimd-rel-part { margin-inline-start: .5rem; }
-        .fimd-rel-part + .fimd-rel-part::before { content: "·"; margin-inline-end: .5rem; color: var(--fimd-muted); }
+        .fimd-rel-part::before { content: "·"; margin-inline-end: .5rem; color: var(--fimd-muted); }
         .fimd-related strong { color: var(--fimd-text); font-weight: 600; }
         @media (prefers-reduced-motion: reduce) { .fimd-cell { transition: none; } }
     </style>
@@ -144,17 +144,20 @@
             <p class="fimd-note">{{ trans_choice('merge-duplicates::merge-duplicates.modal.identical_hidden', $grid['identical'], ['count' => $grid['identical']]) }}</p>
         @endif
 
-        <div class="fimd-related">
+        <div class="fimd-related" x-data="{ sources: @js(collect($grid['relations'])->map(fn (array $relation): array => array_map('strval', array_keys($relation['counts'])))->values()->all()) }">
             <h4>{{ __('merge-duplicates::merge-duplicates.modal.related') }}</h4>
-            @if ($grid['relations'] === [])
-                <p class="fimd-note" style="margin-top: 0;">{{ __('merge-duplicates::merge-duplicates.modal.related_none') }}</p>
-            @else
+            <p
+                class="fimd-note"
+                style="margin-top: 0;"
+                x-show="! sources.some((keys) => keys.some((key) => key !== String(state?.survivor)))"
+            >{{ __('merge-duplicates::merge-duplicates.modal.related_none') }}</p>
+            @if ($grid['relations'] !== [])
                 <ul>
-                    @foreach ($grid['relations'] as $relation)
-                        <li>
+                    @foreach (array_values($grid['relations']) as $index => $relation)
+                        <li x-show="sources[{{ $index }}].some((key) => key !== String(state?.survivor))">
                             <strong>{{ $relation['label'] }}</strong>
                             @foreach ($relation['counts'] as $key => $count)
-                                <span class="fimd-rel-part" x-show="state?.survivor !== @js((string) $key)">{{ __('merge-duplicates::merge-duplicates.modal.related_from', ['count' => $count, 'title' => $relation['titles'][$key]]) }}</span>
+                                <span class="fimd-rel-part" x-show="String(state?.survivor) !== @js((string) $key)">{{ __('merge-duplicates::merge-duplicates.modal.related_from', ['count' => $count, 'title' => $relation['titles'][$key]]) }}</span>
                             @endforeach
                         </li>
                     @endforeach

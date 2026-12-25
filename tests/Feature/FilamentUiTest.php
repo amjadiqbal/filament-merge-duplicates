@@ -160,3 +160,14 @@ it('keeps working from a cache that refuses to unserialize objects', function ()
 
     expect(Customer::query()->count())->toBe(2);
 });
+
+it('shows merge details with translated labels', function (): void {
+    livewire(ListCustomers::class)
+        ->callTableBulkAction('mergeDuplicates', [$this->a->id, $this->b->id]);
+
+    $html = view('merge-duplicates::log-details', ['log' => MergeLog::query()->sole()])->render();
+
+    expect($html)->toContain('Related records moved')
+        ->not->toContain('merge-duplicates::')
+        ->and(__('merge-duplicates::merge-duplicates.log.details.close'))->toBe('Close');
+});

@@ -22,7 +22,7 @@
         .fimd-head-label { display: flex; gap: .625rem; align-items: flex-start; padding: .625rem .75rem; cursor: pointer; }
         .fimd-title { display: block; font-weight: 600; overflow-wrap: anywhere; }
         .fimd-sub { display: block; font-size: .75rem; font-weight: 500; color: var(--fimd-muted); font-variant-numeric: tabular-nums; }
-        .fimd-sub.is-kept { color: var(--primary-700); }
+        .fimd-sub.is-kept { color: var(--fimd-text); font-weight: 600; }
         .dark .fimd-sub.is-kept { color: var(--primary-400); }
         .fimd-cell { display: flex; gap: .625rem; align-items: flex-start; padding: .625rem .75rem; cursor: pointer; border-radius: .5rem; margin: .125rem; outline: 1px solid transparent; transition: outline-color 150ms cubic-bezier(.16,1,.3,1), background-color 150ms cubic-bezier(.16,1,.3,1); }
         .fimd-cell:hover { background: var(--fimd-head); }

@@ -54,8 +54,16 @@ jobs:
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" "filament/filament:${{ matrix.filament }}" --no-interaction --no-update
           composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies
-      - name: Show resolved versions
-        run: composer show laravel/framework filament/filament livewire/livewire | grep -E '^(name|versions)'
+      - name: Check resolved versions
+        env:
+          WANT_LARAVEL: ${{ matrix.laravel }}
+          WANT_FILAMENT: ${{ matrix.filament }}
+        run: |
+          for package in laravel/framework filament/filament livewire/livewire pestphp/pest; do
+            echo "$package $(composer show "$package" | awk '/^versions/ {print $NF}')"
+          done
+          composer show laravel/framework | awk '/^versions/ {print $NF}' | grep -q "^v${WANT_LARAVEL%%.*}\."
+          composer show filament/filament | awk '/^versions/ {print $NF}' | grep -q "^v${WANT_FILAMENT%%.*}\."
       - run: vendor/bin/pest
 
   databases:

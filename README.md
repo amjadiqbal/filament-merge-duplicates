@@ -28,7 +28,7 @@ merge is written to a merge log, so you can undo it. It works with Filament 4 an
 
 | | |
 |---|---|
-| PHP | 8.2 to 8.5 |
+| PHP | 8.3 to 8.5 (current Filament releases need 8.3) |
 | Laravel | 12 or 13 |
 | Filament | 4 or 5 |
 | Database | SQLite, MySQL / MariaDB, PostgreSQL |

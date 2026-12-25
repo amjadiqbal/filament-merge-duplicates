@@ -55,6 +55,37 @@ abstract class FindDuplicates extends Page implements HasTable
     protected ?Collection $groups = null;
 
     /**
+     * @var list<\Closure(Table, FindDuplicates): mixed>
+     */
+    protected static array $tableConfigurators = [];
+
+    /**
+     * Change every duplicates page's table, e.g. to add header or bulk actions (used by Pro).
+     *
+     * @param  \Closure(Table, FindDuplicates): mixed  $callback
+     */
+    public static function configureTableUsing(\Closure $callback): void
+    {
+        static::$tableConfigurators[] = $callback;
+    }
+
+    public static function flushTableConfigurators(): void
+    {
+        static::$tableConfigurators = [];
+    }
+
+    /**
+     * The duplicate group for a table row.
+     *
+     * @param  array<string, mixed>  $row
+     * @return Collection<int, Model>
+     */
+    public function recordsForRow(array $row): Collection
+    {
+        return $this->groupRecords($row);
+    }
+
+    /**
      * Rules for this page. Empty means: use the model's DefinesMerging rules.
      *
      * @return list<MatchRule>
@@ -156,6 +187,17 @@ abstract class FindDuplicates extends Page implements HasTable
     }
 
     public function table(Table $table): Table
+    {
+        $table = $this->baseTable($table);
+
+        foreach (static::$tableConfigurators as $configure) {
+            $configure($table, $this);
+        }
+
+        return $table;
+    }
+
+    protected function baseTable(Table $table): Table
     {
         return $table
             ->records(function (int|string $page, int|string $recordsPerPage): LengthAwarePaginator {

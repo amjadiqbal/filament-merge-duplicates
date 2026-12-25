@@ -8,6 +8,8 @@ use AmjadIqbal\FilamentMergeDuplicates\Resources\MergeLogResource\Pages\ListMerg
 use AmjadIqbal\FilamentMergeDuplicates\Tests\Fixtures\Customer;
 use AmjadIqbal\FilamentMergeDuplicates\Tests\Fixtures\CustomerDuplicates;
 use AmjadIqbal\FilamentMergeDuplicates\Tests\Fixtures\CustomerPolicy;
+use AmjadIqbal\FilamentMergeDuplicates\Tests\Fixtures\CustomerResource;
+use AmjadIqbal\FilamentMergeDuplicates\Tests\Fixtures\EditCustomer;
 use AmjadIqbal\FilamentMergeDuplicates\Tests\Fixtures\ListCustomers;
 use AmjadIqbal\FilamentMergeDuplicates\Tests\Fixtures\Order;
 use Filament\Facades\Filament;
@@ -170,4 +172,32 @@ it('shows merge details with translated labels', function (): void {
     expect($html)->toContain('Related records moved')
         ->not->toContain('merge-duplicates::')
         ->and(__('merge-duplicates::merge-duplicates.log.details.close'))->toBe('Close');
+});
+
+it('reloads the edit form after merging, so saving cannot undo the merge', function (): void {
+    // $this->a has no phone; $this->b's phone fills it.
+    $component = livewire(EditCustomer::class, ['record' => $this->a->getKey()])
+        ->assertSchemaStateSet(['phone' => null]);
+
+    $component->callAction('mergeDuplicatesInto', [
+        'others' => [$this->b->getKey()],
+        'merge' => ['survivor' => $this->a->getKey(), 'sources' => ['phone' => $this->b->getKey()]],
+    ])->assertHasNoActionErrors();
+
+    $component->assertSchemaStateSet(['phone' => '+47 22 11'])
+        ->call('save');
+
+    expect($this->a->fresh()->phone)->toBe('+47 22 11');
+});
+
+it('goes to the kept record when another record was kept from the edit page', function (): void {
+    livewire(EditCustomer::class, ['record' => $this->a->getKey()])
+        ->callAction('mergeDuplicatesInto', [
+            'others' => [$this->b->getKey()],
+            'merge' => ['survivor' => $this->b->getKey(), 'sources' => []],
+        ])
+        ->assertHasNoActionErrors()
+        ->assertRedirect(CustomerResource::getUrl('edit', ['record' => $this->b->getKey()]));
+
+    expect(Customer::query()->find($this->a->getKey()))->toBeNull();
 });

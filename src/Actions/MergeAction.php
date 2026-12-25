@@ -8,10 +8,13 @@ use AmjadIqbal\FilamentMergeDuplicates\Concerns\ConfiguresMerge;
 use AmjadIqbal\FilamentMergeDuplicates\Matching\DuplicateFinder;
 use AmjadIqbal\FilamentMergeDuplicates\Matching\MatchRule;
 use AmjadIqbal\FilamentMergeDuplicates\Merging\MergeAuthorizer;
+use AmjadIqbal\FilamentMergeDuplicates\Models\MergeLog;
 use AmjadIqbal\FilamentMergeDuplicates\Support\MergeDefinition;
 use AmjadIqbal\FilamentMergeDuplicates\Support\MergeForm;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
+use Filament\Resources\Pages\EditRecord;
+use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\Width;
@@ -108,11 +111,15 @@ class MergeAction extends Action
                 ->visible(fn (Get $get): bool => filled($get('others'))),
         ]);
 
-        $this->action(function (Model $record, array $data): void {
+        $this->action(function (Model $record, array $data, mixed $livewire): void {
             $others = $this->recordsFromKeys($record, (array) ($data['others'] ?? []));
 
-            $this->runMerge($this->definition($record), $others->prepend($record)->values(), $data);
+            $log = $this->runMerge($this->definition($record), $others->prepend($record)->values(), $data);
             $this->success();
+
+            if ($livewire instanceof EditRecord || $livewire instanceof ViewRecord) {
+                $this->refreshRecordPage($livewire, $record, $log);
+            }
         });
 
         $this->successNotification(null);
@@ -215,5 +222,25 @@ class MergeAction extends Action
         }
 
         return array_values(array_intersect(['name', 'title', 'email'], $definition->getAttributes()));
+    }
+
+    /**
+     * On a record's edit or view page, the open form still holds the values from
+     * before the merge: saving it would quietly undo the merge. Reload the
+     * merged values, or go to the kept record when another one was kept.
+     */
+    protected function refreshRecordPage(EditRecord|ViewRecord $page, Model $record, MergeLog $log): void
+    {
+        if ((string) $log->survivor_id === (string) $record->getKey()) {
+            $page->getRecord()->refresh();
+            $page->refreshFormData(array_keys($log->survivor_changes ?? []));
+
+            return;
+        }
+
+        $resource = $page::getResource();
+        $page->redirect($resource::hasPage('edit')
+            ? $resource::getUrl('edit', ['record' => $log->survivor_id])
+            : $resource::getUrl('index'));
     }
 }

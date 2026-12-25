@@ -1,0 +1,76 @@
+{
+    "name": "amjadiqbal/filament-merge-duplicates",
+    "description": "Find and merge duplicate records in Filament 4 and 5: exact and fuzzy matching, side-by-side compare, field-by-field winners, related records moved in one transaction, and a merge log with undo.",
+    "keywords": [
+        "filament",
+        "filament-plugin",
+        "filamentphp",
+        "laravel",
+        "duplicates",
+        "deduplicate",
+        "dedupe",
+        "merge",
+        "merge-records",
+        "data-quality",
+        "eloquent"
+    ],
+    "homepage": "https://amjad.com.pk/filament/plugins/filament-merge-duplicates",
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Amjad Iqbal",
+            "homepage": "https://amjad.com.pk",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/amjadiqbal/filament-merge-duplicates/issues",
+        "source": "https://github.com/amjadiqbal/filament-merge-duplicates"
+    },
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^4.0|^5.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "pestphp/pest-plugin-livewire": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AmjadIqbal\\FilamentMergeDuplicates\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AmjadIqbal\\FilamentMergeDuplicates\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "lint": "vendor/bin/pint --test",
+        "format": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AmjadIqbal\\FilamentMergeDuplicates\\FilamentMergeDuplicatesServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

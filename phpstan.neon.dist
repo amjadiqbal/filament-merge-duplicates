@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - src
+        - tests/Fixtures
+    tmpDir: build/phpstan
+    ignoreErrors:
+        # Package views are registered under the merge-duplicates:: namespace at runtime.
+        -
+            identifier: argument.type
+            message: '#view-string\|null, string given#'

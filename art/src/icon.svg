@@ -1,15 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
-  <title>Merge Duplicates</title>
-  <rect width="256" height="256" rx="56" fill="#EEF2F4"/>
-  <!-- row 1: the field the two records disagree on, printed off register -->
-  <rect x="42" y="54" width="150" height="36" rx="6" fill="#FF48B0"/>
-  <rect x="64" y="66" width="112" height="36" rx="6" fill="#00838A"/>
-  <rect x="64" y="66" width="112" height="24" fill="#00255F"/>
-  <!-- rows 2 and 3: fields that agree print as one ink, with a hair of the two plates showing -->
-  <rect x="46" y="119" width="156" height="36" rx="6" fill="#FF48B0"/>
-  <rect x="53" y="124" width="156" height="36" rx="6" fill="#00838A"/>
-  <rect x="49" y="121" width="157" height="36" rx="6" fill="#00255F"/>
-  <rect x="46" y="171" width="98" height="36" rx="6" fill="#FF48B0"/>
-  <rect x="53" y="176" width="98" height="36" rx="6" fill="#00838A"/>
-  <rect x="49" y="173" width="99" height="36" rx="6" fill="#00255F"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512"><title>Merge Duplicates</title>
+<rect width="256" height="256" rx="56" fill="#1E9BFF"/>
+<rect x="55.00" y="22.86" width="22" height="12" rx="3" fill="#121417" transform="rotate(-30 66.00 28.86)"/>
+<rect x="64.60" y="39.49" width="22" height="12" rx="3" fill="#121417" transform="rotate(-30 75.60 45.49)"/>
+<rect x="74.20" y="56.12" width="22" height="12" rx="3" fill="#121417" transform="rotate(-30 85.20 62.12)"/>
+<rect x="83.80" y="72.74" width="22" height="12" rx="3" fill="#121417" transform="rotate(-30 94.80 78.74)"/>
+<rect x="93.40" y="89.37" width="22" height="12" rx="3" fill="#121417" transform="rotate(-30 104.40 95.37)"/>
+<rect x="103.00" y="106.00" width="22" height="12" rx="3" fill="#121417" transform="rotate(-30 114.00 112.00)"/>
+<rect x="179.00" y="22.86" width="22" height="12" rx="3" fill="#121417" transform="rotate(210 190.00 28.86)"/>
+<rect x="169.40" y="39.49" width="22" height="12" rx="3" fill="#121417" transform="rotate(210 180.40 45.49)"/>
+<rect x="159.80" y="56.12" width="22" height="12" rx="3" fill="#121417" transform="rotate(210 170.80 62.12)"/>
+<rect x="150.20" y="72.74" width="22" height="12" rx="3" fill="#121417" transform="rotate(210 161.20 78.74)"/>
+<rect x="140.60" y="89.37" width="22" height="12" rx="3" fill="#121417" transform="rotate(210 151.60 95.37)"/>
+<rect x="131.00" y="106.00" width="22" height="12" rx="3" fill="#121417" transform="rotate(210 142.00 112.00)"/>
+<rect x="122" y="160" width="26" height="11" rx="3" fill="#121417"/>
+<rect x="108" y="174" width="26" height="11" rx="3" fill="#121417"/>
+<rect x="122" y="188" width="26" height="11" rx="3" fill="#121417"/>
+<rect x="108" y="202" width="26" height="11" rx="3" fill="#121417"/>
+<rect x="122" y="216" width="26" height="11" rx="3" fill="#121417"/>
+<rect x="108" y="230" width="26" height="11" rx="3" fill="#121417"/>
+<path d="M100 108 H156 L150 156 H106 Z" fill="#121417"/>
+<g transform="rotate(-15 150 140)"><rect x="140" y="132" width="30" height="74" rx="12" fill="#FFFFFF"/><rect x="149" y="144" width="12" height="20" rx="6" fill="#1E9BFF"/></g>
 </svg>

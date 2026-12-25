@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/filament-merge-duplicates/main/art/banner-dark.png">
-  <img alt="Merge Duplicates for Filament: two duplicate customer records printed on one sheet, off register, and the merged record below" src="https://raw.githubusercontent.com/amjadiqbal/filament-merge-duplicates/main/art/banner-light.png">
+  <img alt="Merge Duplicates for Filament: two duplicate customer records as the open tapes of a zipper, closed into one record" src="https://raw.githubusercontent.com/amjadiqbal/filament-merge-duplicates/main/art/banner-light.png">
 </picture>
 
 Find duplicate records in your Filament panel and merge them safely. Compare the records side by side, pick the record

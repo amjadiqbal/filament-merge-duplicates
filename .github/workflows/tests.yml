@@ -28,7 +28,14 @@ jobs:
         with:
           php-version: '8.4'
           coverage: none
-      - run: composer update --prefer-dist --no-interaction --no-progress
+      - name: Install dependencies
+        run: |
+          # codeload.github.com sometimes answers 429 even with a token: retry.
+          for attempt in 1 2 3; do
+            if composer update --prefer-dist --no-interaction --no-progress; then exit 0; fi
+            sleep $((attempt * 30))
+          done
+          exit 1
       - run: vendor/bin/pint --test
       - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
@@ -55,7 +62,12 @@ jobs:
       - name: Install dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" "filament/filament:${{ matrix.filament }}" --no-interaction --no-update
-          composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies
+          # codeload.github.com sometimes answers 429 even with a token: retry.
+          for attempt in 1 2 3; do
+            if composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies; then exit 0; fi
+            sleep $((attempt * 30))
+          done
+          exit 1
       - name: Check resolved versions
         env:
           WANT_LARAVEL: ${{ matrix.laravel }}
@@ -100,7 +112,14 @@ jobs:
           php-version: '8.4'
           extensions: intl, pdo_mysql, pdo_pgsql
           coverage: none
-      - run: composer update --prefer-dist --no-interaction --no-progress
+      - name: Install dependencies
+        run: |
+          # codeload.github.com sometimes answers 429 even with a token: retry.
+          for attempt in 1 2 3; do
+            if composer update --prefer-dist --no-interaction --no-progress; then exit 0; fi
+            sleep $((attempt * 30))
+          done
+          exit 1
       - run: vendor/bin/pest
         env:
           DB_TEST_DRIVER: ${{ matrix.db }}

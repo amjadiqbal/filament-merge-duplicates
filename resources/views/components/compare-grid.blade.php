@@ -11,12 +11,12 @@
         .fimd { --fimd-line: var(--gray-200); --fimd-muted: var(--gray-500); --fimd-text: var(--gray-950); --fimd-bg: #fff; --fimd-head: var(--gray-50); }
         .dark .fimd { --fimd-line: color-mix(in oklab, #fff 10%, transparent); --fimd-muted: var(--gray-400); --fimd-text: #fff; --fimd-bg: var(--gray-900); --fimd-head: var(--gray-950); }
         .fimd-scroll { overflow-x: auto; border: 1px solid var(--fimd-line); border-radius: .75rem; background: var(--fimd-bg); }
-        .fimd-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .875rem; line-height: 1.25rem; color: var(--fimd-text); }
+        .fimd-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .875rem; line-height: 1.25rem; color: var(--fimd-text); }
         .fimd-table th, .fimd-table td { border-bottom: 1px solid var(--fimd-line); vertical-align: top; text-align: start; }
         .fimd-table tr:last-child td { border-bottom: 0; }
         .fimd-table thead th { background: var(--fimd-head); font-weight: 600; }
-        .fimd-field { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--fimd-head); min-width: 9rem; max-width: 12rem; padding: .625rem .75rem; color: var(--fimd-muted); font-weight: 500; border-inline-end: 1px solid var(--fimd-line); }
-        .fimd-col { min-width: 12rem; padding: 0; border-inline-start: 1px solid transparent; border-inline-end: 1px solid transparent; }
+        .fimd-field { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--fimd-head); padding: .625rem .75rem; color: var(--fimd-muted); font-weight: 500; border-inline-end: 1px solid var(--fimd-line); }
+        .fimd-col { padding: 0; border-inline-start: 1px solid transparent; border-inline-end: 1px solid transparent; }
         .fimd-col.is-kept { border-inline-color: var(--primary-600); }
         .dark .fimd-col.is-kept { border-inline-color: var(--primary-400); }
         .fimd-head-label { display: flex; gap: .625rem; align-items: flex-start; padding: .625rem .75rem; cursor: pointer; }
@@ -62,7 +62,13 @@
         }"
     >
         <div class="fimd-scroll">
-            <table class="fimd-table">
+            <table class="fimd-table" style="min-width: calc(9.5rem + {{ max(count($records), 1) }} * 13rem)">
+                <colgroup>
+                    <col style="width: 9.5rem">
+                    @foreach ($records as $record)
+                        <col>
+                    @endforeach
+                </colgroup>
                 <thead>
                     <tr>
                         <th class="fimd-field" scope="col">{{ __('merge-duplicates::merge-duplicates.modal.field') }}</th>

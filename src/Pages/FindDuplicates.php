@@ -26,7 +26,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * A resource page listing every group of duplicates, each with "Review and merge".
+ * A resource page listing every group of duplicates, each with a "Review" action that opens the merge form.
  *
  *     class CustomerDuplicates extends FindDuplicates
  *     {
@@ -156,7 +156,10 @@ abstract class FindDuplicates extends Page implements HasTable
             $finder = DuplicateFinder::for($definition);
             $groups = $finder->groups();
 
-            return ['groups' => $groups->all(), 'truncated' => $finder->wasTruncated()];
+            return [
+                'groups' => $groups->map(fn (DuplicateGroup $group): array => $group->toArray())->values()->all(),
+                'truncated' => $finder->wasTruncated(),
+            ];
         };
 
         $seconds = (int) config('merge-duplicates.scan.cache_seconds', 300);
@@ -164,7 +167,10 @@ abstract class FindDuplicates extends Page implements HasTable
 
         $this->scanWasTruncated = (bool) $result['truncated'];
 
-        return $this->groups = collect($result['groups']);
+        return $this->groups = collect($result['groups'])
+            ->filter(fn (mixed $group): bool => is_array($group))
+            ->map(fn (array $group): DuplicateGroup => DuplicateGroup::fromArray($group))
+            ->values();
     }
 
     public function forgetScan(): void
@@ -180,7 +186,7 @@ abstract class FindDuplicates extends Page implements HasTable
 
         $version = (int) Cache::get(FilamentMergeDuplicatesServiceProvider::scanVersionKey($query->getModel()::class), 0);
 
-        return 'merge-duplicates:scan:'.md5(static::class.'|'.$version.'|'.$query->toRawSql().'|'.serialize(array_map(
+        return 'merge-duplicates:scan:v2:'.md5(static::class.'|'.$version.'|'.$query->toRawSql().'|'.serialize(array_map(
             fn (MatchRule $rule): array => [$rule->type, $rule->columns, $rule->threshold, $rule->getLabel()],
             $this->definition()->getRules(),
         )));

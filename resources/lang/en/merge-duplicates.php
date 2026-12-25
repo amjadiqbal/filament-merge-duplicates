@@ -13,7 +13,7 @@ return [
         'merge_into' => 'Merge duplicates into this',
         'merge_selected' => 'Merge selected',
         'find_duplicates' => 'Find duplicates',
-        'review' => 'Review and merge',
+        'review' => 'Review',
         'undo' => 'Undo merge',
         'details' => 'Details',
         'rescan' => 'Scan again',

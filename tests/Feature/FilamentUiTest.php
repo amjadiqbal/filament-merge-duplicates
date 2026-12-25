@@ -141,3 +141,22 @@ it('serves the cached scan until a merge makes it stale', function (): void {
 
     livewire(CustomerDuplicates::class)->assertSee('No duplicates found');
 });
+
+it('keeps working from a cache that refuses to unserialize objects', function (): void {
+    // Laravel 13 ships with cache.serializable_classes = false.
+    config()->set('cache.default', 'array');
+    config()->set('cache.stores.array.serialize', true);
+    config()->set('cache.serializable_classes', false);
+    app('cache')->forgetDriver('array');
+    config()->set('merge-duplicates.scan.cache_seconds', 300);
+
+    livewire(CustomerDuplicates::class)->assertSee('ACME Limited');
+
+    // The second request reads the scan back from the cache.
+    $component = livewire(CustomerDuplicates::class)->assertSee('ACME Limited');
+    $groupId = $component->instance()->getTableRecords()->getCollection()->keys()->first();
+
+    $component->callTableAction('review', $groupId)->assertNotified('Records merged');
+
+    expect(Customer::query()->count())->toBe(2);
+});

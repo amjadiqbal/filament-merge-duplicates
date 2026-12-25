@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
+  <title>Merge Duplicates</title>
+  <rect width="256" height="256" rx="56" fill="#EEF2F4"/>
+  <!-- row 1: the field the two records disagree on, printed off register -->
+  <rect x="42" y="54" width="150" height="36" rx="6" fill="#FF48B0"/>
+  <rect x="64" y="66" width="112" height="36" rx="6" fill="#00838A"/>
+  <rect x="64" y="66" width="112" height="24" fill="#00255F"/>
+  <!-- rows 2 and 3: fields that agree print as one ink, with a hair of the two plates showing -->
+  <rect x="46" y="119" width="156" height="36" rx="6" fill="#FF48B0"/>
+  <rect x="53" y="124" width="156" height="36" rx="6" fill="#00838A"/>
+  <rect x="49" y="121" width="157" height="36" rx="6" fill="#00255F"/>
+  <rect x="46" y="171" width="98" height="36" rx="6" fill="#FF48B0"/>
+  <rect x="53" y="176" width="98" height="36" rx="6" fill="#00838A"/>
+  <rect x="49" y="173" width="99" height="36" rx="6" fill="#00255F"/>
+</svg>

@@ -1,5 +1,10 @@
 # Merge Duplicates for Filament
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/filament-merge-duplicates/main/art/banner-dark.png">
+  <img alt="Merge Duplicates for Filament: two duplicate customer records printed on one sheet, off register, and the merged record below" src="https://raw.githubusercontent.com/amjadiqbal/filament-merge-duplicates/main/art/banner-light.png">
+</picture>
+
 Find duplicate records in your Filament panel and merge them safely. Compare the records side by side, pick the record
 to keep and the value to keep for each field, and every related record moves over in one database transaction. Each
 merge is written to a merge log, so you can undo it. It works with Filament 4 and 5.

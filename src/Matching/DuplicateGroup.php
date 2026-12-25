@@ -44,8 +44,8 @@ final class DuplicateGroup
     public static function fromArray(array $data): self
     {
         return new self(
-            array_values($data['keys'] ?? []),
-            array_values($data['reasons'] ?? []),
+            $data['keys'] ?? [],
+            $data['reasons'] ?? [],
             (float) ($data['score'] ?? 1.0),
         );
     }

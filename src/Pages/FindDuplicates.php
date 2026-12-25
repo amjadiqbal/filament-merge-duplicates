@@ -168,7 +168,6 @@ abstract class FindDuplicates extends Page implements HasTable
         $this->scanWasTruncated = (bool) $result['truncated'];
 
         return $this->groups = collect($result['groups'])
-            ->filter(fn (mixed $group): bool => is_array($group))
             ->map(fn (array $group): DuplicateGroup => DuplicateGroup::fromArray($group))
             ->values();
     }

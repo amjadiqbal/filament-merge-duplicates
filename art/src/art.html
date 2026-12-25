@@ -86,15 +86,27 @@ const evidence = (x, y) => `<text x="${x}" y="${y}" text-anchor="end" font-famil
 const views = {
   hero: () => [2560, 1280, `${title(150, 110, 150, true)}${evidence(2410, 190)}${zipper({ yc: 870 })}${mark(2560, 1280)}`],
   dir: () => [2560, 1440, `${title(150, 150, 168, true)}${evidence(2410, 230)}${zipper({ yc: 1000, gap0: 470 })}${mark(2560, 1440)}`],
+  // 4:1 site banner, recomposed (not cropped): title on one line, the zipper running the full width below it
+  strip: () => [1200, 300, `<g transform="scale(.3)">
+    <text x="150" y="250" font-family="Park" font-weight="700" font-size="190" fill="${C.ink}" letter-spacing="-2">Merge Duplicates</text>
+    <text x="1770" y="250" font-family="Park" font-size="76" fill="${C.ink}">for Filament</text>
+    ${zipper({ x0: -60, xs: 2480, x1: 4060, yc: 690, gap0: 300, tape: 104 })}</g>
+    <text x="1155" y="38" text-anchor="end" font-family="RHM" font-size="11" fill="${C.ink}">amjadiqbal / filament</text>`],
   social: () => [1280, 640, `<g transform="scale(.5)">${title(150, 100, 196, false)}${zipper({ yc: 850, gap0: 470 })}</g>${mark(1280, 640, .5)}`],
 };
 const id = location.hash.slice(1) || 'hero';
 let svg;
-if (id === 'banner-dark') {
+if (id === 'strip-dark') {
+  const [W, H, inner] = views.strip();
+  svg = `<svg width="1200" height="300" viewBox="0 0 1200 300"><rect width="1200" height="300" fill="${C.desk}"/>
+    <defs><clipPath id="sh"><rect width="${W}" height="${H}"/></clipPath></defs>
+    <g transform="translate(600 150) rotate(-.5) scale(.9) translate(-600 -150)"><g clip-path="url(#sh)"><rect width="${W}" height="${H}" fill="${C.ground}"/>${inner}</g></g></svg>`;
+} else if (id === 'banner-dark') {
   const [W, H, inner] = views.hero();
   // the printed sheet laid slightly crooked on a dark desk
   svg = `<svg width="2560" height="1280" viewBox="0 0 2560 1280"><rect width="2560" height="1280" fill="${C.desk}"/>
-    <g transform="translate(1280 640) rotate(-.8) scale(.86) translate(-1280 -640)"><rect width="${W}" height="${H}" fill="${C.ground}"/>${inner}</g></svg>`;
+    <defs><clipPath id="sh"><rect width="${W}" height="${H}"/></clipPath></defs>
+    <g transform="translate(1280 640) rotate(-.8) scale(.86) translate(-1280 -640)"><g clip-path="url(#sh)"><rect width="${W}" height="${H}" fill="${C.ground}"/>${inner}</g></g></svg>`;
 } else {
   const [W, H, inner] = views[id]();
   svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${C.ground}"/>${inner}</svg>`;

@@ -11,6 +11,7 @@ use DateTimeInterface;
 use Filament\Forms\Components\ViewField;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Throwable;
@@ -223,7 +224,7 @@ final class MergeForm
         $parts = ['#'.$record->getKey()];
 
         if ($created instanceof DateTimeInterface) {
-            $parts[] = __('merge-duplicates::merge-duplicates.modal.created', ['date' => $created->format('Y-m-d')]);
+            $parts[] = __('merge-duplicates::merge-duplicates.modal.created', ['date' => Carbon::instance($created)->locale(app()->getLocale())->isoFormat('ll')]);
         }
 
         return implode(' · ', $parts);

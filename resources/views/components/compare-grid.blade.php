@@ -10,7 +10,7 @@
     <style>
         .fimd { --fimd-line: var(--gray-200); --fimd-muted: var(--gray-500); --fimd-text: var(--gray-950); --fimd-bg: #fff; --fimd-head: var(--gray-50); }
         .dark .fimd { --fimd-line: color-mix(in oklab, #fff 10%, transparent); --fimd-muted: var(--gray-400); --fimd-text: #fff; --fimd-bg: var(--gray-900); --fimd-head: var(--gray-950); }
-        .fimd-scroll { overflow-x: auto; border: 1px solid var(--fimd-line); border-radius: .75rem; background: var(--fimd-bg); }
+        .fimd-scroll { overflow-x: auto; scroll-padding-inline-start: 9.5rem; overscroll-behavior-x: contain; border: 1px solid var(--fimd-line); border-radius: .75rem; background: var(--fimd-bg); }
         .fimd-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .875rem; line-height: 1.25rem; color: var(--fimd-text); }
         .fimd-table th, .fimd-table td { border-bottom: 1px solid var(--fimd-line); vertical-align: top; text-align: start; }
         .fimd-table tr:last-child td { border-bottom: 0; }
@@ -87,7 +87,7 @@
                                         x-on:change="keep(@js($record['key']))"
                                     />
                                     <span>
-                                        <span class="fimd-title">{{ $record['title'] }}</span>
+                                        <span class="fimd-title" translate="no">{{ $record['title'] }}</span>
                                         <span
                                             class="fimd-sub"
                                             x-bind:class="{ 'is-kept': state?.survivor === @js($record['key']) }"
@@ -119,11 +119,12 @@
                                             value="{{ $record['key'] }}"
                                             x-bind:checked="state?.sources?.[@js($row['attribute'])] === @js($record['key'])"
                                             x-on:change="state.sources[@js($row['attribute'])] = @js($record['key'])"
+                                            aria-label="{{ $row['label'] }}: {{ $value ?? __('merge-duplicates::merge-duplicates.modal.empty') }} ({{ $record['title'] }})"
                                         />
                                         @if ($value === null)
                                             <span class="fimd-empty">{{ __('merge-duplicates::merge-duplicates.modal.empty') }}</span>
                                         @else
-                                            <span class="fimd-value" title="{{ $value }}">{{ $value }}</span>
+                                            <span class="fimd-value" title="{{ $value }}" translate="no">{{ $value }}</span>
                                         @endif
                                     </label>
                                 </td>
